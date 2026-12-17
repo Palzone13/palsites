@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAL Sites</title>
+<meta name="description" content="Websites, tools and games by Palzoneyy.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9eefc;--ink:#101a4a;--soft:#4a5480;--line:#b9c4ea;--hi:#2f46e0;--hi-ink:#ffffff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1636;--ink:#e9eefc;--soft:#a5aed6;--line:#2c376b;--hi:#ffd84d;--hi-ink:#101a4a}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Bricolage Grotesque",system-ui,sans-serif;padding:clamp(1.25rem,6vw,5rem)}
+main{max-width:56rem;margin:0 auto}
+h1{font-size:clamp(3rem,13vw,7.5rem);font-weight:800;line-height:.95;letter-spacing:-.03em}
+header p{margin:1rem 0 3rem;color:var(--soft);font-size:1.2rem}
+h2{margin:2.5rem 0 .6rem;font-size:1.25rem;font-weight:800}
+ul{list-style:none;padding:0;border-top:2px solid var(--ink)}
+li{border-bottom:1px solid var(--line)}
+.row{display:block;padding:1.1rem .75rem;color:inherit;text-decoration:none}
+.name{display:block;font-size:clamp(1.5rem,5vw,2.25rem);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.about{color:var(--soft)}
+a.row:hover,a.row:focus-visible{background:var(--hi);color:var(--hi-ink);outline:none}
+a.row:hover .about,a.row:focus-visible .about{color:inherit}
+.off .name{color:var(--soft)}
+footer{margin-top:3rem;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>PAL Sites</h1>
+    <p>Websites, tools and games by Palzoneyy.</p>
+  </header>
+  <div id="list"></div>
+  <footer>palsites.online</footer>
+</main>
+<script>
+// Edit these sections. Paste a link into "url" when a site is live.
+const sections = [
+  { title: "Games", sites: [
+    { name: "Chess",           about: "Play chess with your own account.", url: "" },
+    { name: "Ballistics",      about: "Test tank rounds against armor.",   url: "" }
+  ]},
+  { title: "Tools", sites: [
+    { name: "Chess Edits",     about: "Paste a PGN and get a video edit.", url: "" },
+    { name: "Control Deck",    about: "Browser tools in one dashboard.",   url: "" }
+  ]},
+  { title: "Weather", sites: [
+    { name: "Weather Service", about: "Weather and radar.",                url: "" }
+  ]}
+];
+
+const root = document.getElementById("list");
+for (const section of sections) {
+  const heading = document.createElement("h2");
+  heading.textContent = section.title;
+  const list = document.createElement("ul");
+
+  for (const site of section.sites) {
+    const li = document.createElement("li");
+    const row = document.createElement(site.url ? "a" : "div");
+    row.className = site.url ? "row" : "row off";
+    if (site.url) row.href = site.url;
+
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = site.name;
+
+    const about = document.createElement("span");
+    about.className = "about";
+    about.textContent = site.url ? site.about : site.about + " Coming soon.";
+
+    row.append(name, about);
+    li.append(row);
+    list.append(li);
+  }
+  root.append(heading, list);
+}
+</script>
+</body>
+</html>
