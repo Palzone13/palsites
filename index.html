@@ -5,78 +5,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PAL Sites</title>
 <meta name="description" content="Websites, tools and games by Palzoneyy.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#e9eefc;--ink:#101a4a;--soft:#4a5480;--line:#b9c4ea;--hi:#2f46e0;--hi-ink:#ffffff}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1636;--ink:#e9eefc;--soft:#a5aed6;--line:#2c376b;--hi:#ffd84d;--hi-ink:#101a4a}}
+:root{color-scheme:dark;--bg:#05040c;--ink:#eceaff;--soft:#8f8ab8;--card:#100e1f}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Bricolage Grotesque",system-ui,sans-serif;padding:clamp(1.25rem,6vw,5rem)}
-main{max-width:56rem;margin:0 auto}
-h1{font-size:clamp(3rem,13vw,7.5rem);font-weight:800;line-height:.95;letter-spacing:-.03em}
-header p{margin:1rem 0 3rem;color:var(--soft);font-size:1.2rem}
-h2{margin:2.5rem 0 .6rem;font-size:1.25rem;font-weight:800}
-ul{list-style:none;padding:0;border-top:2px solid var(--ink)}
-li{border-bottom:1px solid var(--line)}
-.row{display:block;padding:1.1rem .75rem;color:inherit;text-decoration:none}
-.name{display:block;font-size:clamp(1.5rem,5vw,2.25rem);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
-.about{color:var(--soft)}
-a.row:hover,a.row:focus-visible{background:var(--hi);color:var(--hi-ink);outline:none}
-a.row:hover .about,a.row:focus-visible .about{color:inherit}
-.off .name{color:var(--soft)}
-footer{margin-top:3rem;color:var(--soft)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Outfit",system-ui,sans-serif;overflow-x:hidden}
+nav{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);display:flex;gap:.25rem;padding:.35rem;background:var(--card);border-radius:99px;box-shadow:0 8px 30px #0006;z-index:4}
+nav a{color:var(--ink);text-decoration:none;padding:.45rem .9rem;border-radius:99px;font-weight:800}
+nav a.on,nav a:hover,nav a:focus-visible{background:var(--c);color:#fff}
+.hero{min-height:100svh;display:grid;place-content:center;text-align:center;position:relative;padding:1rem}
+.orb{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(80px);opacity:.2;translate:0 calc(var(--y,0) * .35px);animation:drift 14s ease-in-out infinite alternate}
+.orb.a{background:#ff3d9a;top:-20vmax;left:-20vmax}
+.orb.b{background:#2ee6d6;bottom:-25vmax;right:-20vmax;animation-delay:-7s}
+@keyframes drift{to{transform:translate(12vmax,8vmax) scale(1.2)}}
+h1{position:relative;font-size:clamp(4rem,19vw,13rem);font-weight:800;line-height:.85;letter-spacing:-.02em;scale:calc(1 + var(--p,0) * .7);opacity:calc(1 - var(--p,0))}
+h1 span{display:inline-block;animation:slam .8s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i) * 70ms)}
+@keyframes slam{from{opacity:0;transform:translateY(-60vh) rotate(40deg)}}
+.hero p{position:relative;margin-top:1.5rem;font-size:1.3rem}
+section{max-width:60rem;margin:0 auto;padding:4rem 1.25rem;perspective:900px}
+h2{font-size:clamp(3rem,10vw,6rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:1.5rem}
+.card{display:block;position:relative;overflow:hidden;text-decoration:none;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;border-radius:1.5rem;padding:2rem;margin-bottom:1.5rem;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,box-shadow .2s}
+.card strong{display:block;font-size:clamp(2rem,7vw,4rem);line-height:1.05}
+.card small{font-size:1.1rem}
+a.card:hover,a.card:focus-visible{box-shadow:0 0 0 3px var(--c),0 20px 60px -10px var(--c);outline:none}
+.js .reveal{opacity:0;translate:var(--from,-40vw) 60px;rotate:var(--tilt,-8deg);transition:opacity .6s,translate .8s cubic-bezier(.2,1.3,.4,1),rotate .8s}
+.js .reveal.in{opacity:1;translate:0 0;rotate:0deg}
+footer{text-align:center;padding:4rem 1rem 7rem;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;translate:0 0;rotate:0deg}
+}
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>PAL Sites</h1>
-    <p>Websites, tools and games by Palzoneyy.</p>
-  </header>
-  <div id="list"></div>
-  <footer>palsites.online</footer>
-</main>
+<nav id="nav"></nav>
+<header class="hero">
+  <div class="orb a"></div><div class="orb b"></div>
+  <h1 id="title" aria-label="PAL Sites">PAL<br>SITES</h1>
+  <p>Websites, tools and games by Palzoneyy. Scroll down.</p>
+</header>
+<main id="main"></main>
+<footer>palsites.online</footer>
 <script>
 // Edit these sections. Paste a link into "url" when a site is live.
 const sections = [
-  { title: "Games", sites: [
+  { title: "Games", color: "#8a1457", color2: "#4a1020", sites: [
     { name: "Chess",           about: "Play chess with your own account.", url: "" },
     { name: "Ballistics",      about: "Test tank rounds against armor.",   url: "" }
   ]},
-  { title: "Tools", sites: [
+  { title: "Tools", color: "#6b4a00", color2: "#123d1c", sites: [
     { name: "Chess Edits",     about: "Paste a PGN and get a video edit.", url: "" },
     { name: "Control Deck",    about: "Browser tools in one dashboard.",   url: "" }
   ]},
-  { title: "Weather", sites: [
+  { title: "Weather", color: "#075e63", color2: "#1c1a5c", sites: [
     { name: "Weather Service", about: "Weather and radar.",                url: "" }
   ]}
 ];
 
-const root = document.getElementById("list");
-for (const section of sections) {
-  const heading = document.createElement("h2");
-  heading.textContent = section.title;
-  const list = document.createElement("ul");
+document.documentElement.classList.add("js");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+};
 
-  for (const site of section.sites) {
-    const li = document.createElement("li");
-    const row = document.createElement(site.url ? "a" : "div");
-    row.className = site.url ? "row" : "row off";
-    if (site.url) row.href = site.url;
+// Split the title into letters
+const title = document.getElementById("title");
+let i = 0;
+title.innerHTML = ["PAL", "SITES"].map(word =>
+  [...word].map(c => `<span aria-hidden="true" style="--i:${i++}">${c}</span>`).join("")
+).join("<br>");
 
-    const name = document.createElement("span");
-    name.className = "name";
-    name.textContent = site.name;
+const main = document.getElementById("main");
+const nav = document.getElementById("nav");
+const links = new Map();
 
-    const about = document.createElement("span");
-    about.className = "about";
-    about.textContent = site.url ? site.about : site.about + " Coming soon.";
+for (const s of sections) {
+  const id = s.title.toLowerCase();
 
-    row.append(name, about);
-    li.append(row);
-    list.append(li);
-  }
-  root.append(heading, list);
+  const link = el("a", "", s.title);
+  link.href = "#" + id;
+  link.style.setProperty("--c", s.color);
+  nav.append(link);
+
+  const section = el("section");
+  section.id = id;
+  section.style.setProperty("--c", s.color);
+  section.style.setProperty("--c2", s.color2);
+  section.append(el("h2", "reveal", s.title));
+
+  s.sites.forEach((site, n) => {
+    const wrap = el("div", "reveal");
+    wrap.style.setProperty("--from", n % 2 ? "40vw" : "-40vw");
+    wrap.style.setProperty("--tilt", n % 2 ? "8deg" : "-8deg");
+
+    const card = el(site.url ? "a" : "div", "card");
+    if (site.url) card.href = site.url;
+    card.append(
+      el("strong", "", site.name),
+      el("small", "", site.url ? site.about : site.about + " Coming soon.")
+    );
+
+    // 3D tilt that follows the mouse
+    if (!calm) {
+      card.addEventListener("pointermove", e => {
+        if (e.pointerType !== "mouse") return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 14 + "deg");
+        card.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 14 + "deg");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.removeProperty("--rx");
+        card.style.removeProperty("--ry");
+      });
+    }
+
+    wrap.append(card);
+    section.append(wrap);
+  });
+
+  main.append(section);
+  links.set(section, link);
 }
+
+// Fly things in as they enter the screen, out again when they leave
+const reveals = new IntersectionObserver(entries => {
+  for (const e of entries) e.target.classList.toggle("in", e.isIntersecting);
+}, { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".reveal").forEach(n => reveals.observe(n));
+
+// Scroll-driven effects
+function onScroll() {
+  const y = scrollY;
+
+  if (!calm) {
+    const hero = document.querySelector(".hero");
+    hero.style.setProperty("--y", y);
+    hero.style.setProperty("--p", Math.min(y / innerHeight, 1));
+  }
+
+  for (const [section, link] of links) {
+    const r = section.getBoundingClientRect();
+    link.classList.toggle("on", r.top < innerHeight / 2 && r.bottom > innerHeight / 2);
+  }
+}
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+onScroll();
 </script>
 </body>
 </html>
